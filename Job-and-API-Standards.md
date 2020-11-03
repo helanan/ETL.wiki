@@ -1,0 +1,4 @@
+1. Flowbased programming design should be implemented for all new interfaces/development [Reference to Python Flowbased Examples](https://wiki.python.org/moin/FlowBasedProgramming)
+2. All transformations should be performed in the python map() component. Transformation logic within a SQL query should be avoided
+3. All fields must be validated using python schema library [Python Schema Reference](https://pypi.org/project/schema/) if the source data type is not the same as the destination data type.
+4. All jobs should implement logging, for example, logging.StreamHandler(stream=None), logging.FileHandler(filename, mode='a', encoding=None, delay=False, errors=None), class logging.NullHandler, logging.handlers.WatchedFileHandler(filename, mode='a', encoding=None, delay=False, errors=None) ([reference](https://docs.python.org/3.0/library/logging.html)
