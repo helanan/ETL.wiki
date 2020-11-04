@@ -1,11 +1,11 @@
 ## Flow-Based Process Design
 
 1. Flow-based programming design should be implemented for most new interfaces/development ([Reference to Python Flow-based Examples](https://wiki.python.org/moin/FlowBasedProgramming)).
-2. All transformations should be performed in the python map() component and transformation logic within a SQL query should be avoided
+2. All transformations should be performed in the `python map()` component and transformation logic within a SQL query should be avoided
 3. All fields must be validated using the python schema library ([Python Schema Reference](https://pypi.org/project/schema/)) if the source data type is not the same as the destination data type.
-4. All processes should implement logging, for example, logging.StreamHandler(stream=None), logging.FileHandler(filename, mode='a', encoding=None, delay=False, errors=None), class logging.NullHandler, logging.handlers.WatchedFileHandler(filename, mode='a', encoding=None, delay=False, errors=None) ([reference](https://docs.python.org/3.0/library/logging.html)).
-5. Use logging.error(msg, *args, **kwargs) with an associated message.
-6. All DB connections should be initiated with connect( parameters... ) and disconnect with the .close() connection method. Commits should always occur using .commit() at the end of a process. The rollback method (.rollback()) can occur in any part of the process as long as the connection is NOT CLOSED anywhere else except in the final stage of the process.
+4. All processes should implement logging, for example, `logging.StreamHandler(stream=None)`, `logging.FileHandler(filename, mode='a', encoding=None, delay=False, errors=None)`, `class logging.NullHandler`, `logging.handlers.WatchedFileHandler(filename, mode='a', encoding=None, delay=False, errors=None)` ([reference](https://docs.python.org/3.0/library/logging.html)).
+5. Use `logging.error(msg, *args, **kwargs)` with an associated message.
+6. All DB connections should be initiated with `connect( parameters... )` and disconnect with the `.close()` connection method. Commits should always occur using `.commit()` at the end of a process. The rollback method `.rollback()` can occur in any part of the process as long as the connection is NOT CLOSED anywhere else except in the final stage of the process.
 7. Always define and use all input columns in their native format.
 8. XML, JSON or Flat File = Each field should be handled as a string and converted only when needed.
 9. Process design should always consider parallelism by breaking them as independent child processes.
